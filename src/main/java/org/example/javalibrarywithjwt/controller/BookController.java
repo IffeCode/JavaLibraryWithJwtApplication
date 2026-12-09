@@ -13,6 +13,7 @@ import org.springframework.web.server.ResponseStatusException;
 import javax.swing.text.html.parser.Entity;
 import java.util.List;
 
+import static java.util.stream.Collectors.toList;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
@@ -37,7 +38,9 @@ public class BookController {
                 Gör varje bok till en EntityModel och lägger till länk som
                 leder till den specifika bokens information
                  */
-                .map(book -> EntityModel.of(book))
+                .map(book -> EntityModel.of(book,
+                        linkTo(methodOn(BookController.class)
+                                .findById(book.getId())).withSelfRel()))
 
                 //Samlar alla böcker med deras länkar i en lista
                 .toList();
