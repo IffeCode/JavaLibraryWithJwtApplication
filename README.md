@@ -248,3 +248,58 @@ The application contains controllers for:
 - Loans.
 
 They provide endpoints for CRUD operations, registration, login, and loan management.
+
+### Services 
+
+Service classes contain the application business logic.
+
+They handle tasks such as: 
+
+- Creating and updating books and authors.
+- User registration.
+- User authorization and JWT generation.
+- Verifying user permission during loan operations.
+- Creating new loans.
+- Registrating returned books.
+
+### Repositories
+
+Repository interface handle the communication with the database through Spring Data JPA.
+
+They provide functionality for retreiving, saving, updating and deleting data.
+
+It handles: 
+
+- Password hashing using BCrypt.
+- JWT creation and verification.
+- JWT authentication configuration.
+- Role-based authorization.
+- Protection of API endpoints.
+- Public access to registration, login, and Swagger without a JWT token.
+
+### GlobalExceptionHandler
+
+GlobalExceptionHandler handles exceptions centrally and returns structured error responses.
+
+This makes error handling more consitent and helps clients understand why an API request failed.
+
+## Technologies
+
+- Java 25
+- Spring Boot
+- Spring Web MVC
+- Spring Security
+- Spring Security OAuth2 Resource Server
+- JWT
+- Spring Data JPA
+- Hibernate
+- PostgreSQL
+- Docker
+- Jakarta Bean Validation
+- Spring HATEOAS
+- Swagger UI / OpenAPI
+- REST API
+- JSON
+- Maven
+- Postman
+- BCrypt
