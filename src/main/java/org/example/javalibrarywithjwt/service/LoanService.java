@@ -62,5 +62,27 @@ public class LoanService {
     }
 
 
+    public Loan returnBook(Long loanId, User user) {
+        Loan loan = findById(loanId);
+
+        // Kontrollerar att lånet tillhör den inloggade användaren
+        if (!loan.getUser().getId().equals(user.getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN, "You cannot return another user's loan!");
+        }
+
+        // Kontrollerar att boken inte redan har returnerats
+        if (loan.getReturnDate() != null) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Book has already been returned!");
+        }
+
+        // Registrerar dagens datum som återlämningsdatum
+        loan.setReturnDate(LocalDate.now());
+
+        return loanRepository.save(loan);
+    }
+
+
 
 }
