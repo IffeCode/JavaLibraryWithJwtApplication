@@ -281,7 +281,7 @@ It handles:
 
 GlobalExceptionHandler handles exceptions centrally and returns structured error responses.
 
-This makes error handling more consitent and helps clients understand why an API request failed.
+This makes error handling more consistent and helps clients understand why an API request failed.
 
 ## Technologies
 
