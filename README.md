@@ -155,3 +155,96 @@ When the application is running locally, the documentation is available at:
     http://localhost:8081/swagger-ui/index.html
 
 Swagger UI allows API requests to be tested directly in the browser. The Authorize feature can be used to enter a JWT token and test protected endpoints.
+
+
+## HATEOAS 
+
+The API uses HATEOAS to include links to related resources in responses for books and authors.
+
+This means that API responses contain navigational links, such as: 
+
+- self - a link to the current resource
+- books - a link back to the book collection
+- authors - a link back to the author collection
+
+HATEOAS makes it easier for the clients to navigate between resources without having to construct all URLs themselves.
+
+## Application Structure
+
+The application is organized into controllers, services, models, repositories and configuration classes.
+
+### Book Model 
+
+Book represents a book in the library.
+
+The model contains information such as:
+
+- Book ID.
+- Title.
+- Description.
+- Associated author.
+
+Book is connected to Author through a many-to-one relationship.
+
+### Author Model
+
+Author represents an author.
+
+The model contains information such as:
+
+- Author ID.
+- First name.
+- Last name.
+
+An author can be associated with multiple books.
+
+### User Model
+
+User represents a registered user who can log in and access the library's functionality.
+
+The model contains information such as:
+
+- User ID.
+- Username.
+- Email address.
+- Hashed password.
+- User role.
+
+### Loan Model
+
+Loan represents an individual book loan.
+
+The model contains information such as:
+
+- Loan ID.
+- User who borrowed the book.
+- Borrowed book.
+- Loan date.
+- Due date.
+- Return date.
+
+When a book is returned, the return date is registered in returnDate. The information is saved in the database.
+
+### BorrowRequest
+
+BorrowRequest represents an incoming request to borrow a book.
+
+The class contains the information required to create a loan, such as:
+
+- Book ID.
+- Due date.
+
+The request is validated before the loan is processed.
+
+### Controllers
+
+Controllers handle incoming HTTP requests and return responses to the client.
+
+The application contains controllers for:
+
+- Books.
+- Authors.
+- Users.
+- Loans.
+
+They provide endpoints for CRUD operations, registration, login, and loan management.
