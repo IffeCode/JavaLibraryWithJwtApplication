@@ -13,6 +13,9 @@ import org.springframework.web.server.ResponseStatusException;
 import javax.swing.text.html.parser.Entity;
 import java.util.List;
 
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
+
 @RestController
 @RequestMapping("/api/books")
 public class BookController {
@@ -36,8 +39,14 @@ public class BookController {
 
     //Hämtar en specifik bok baserat på id
     @GetMapping("/{id}")
-    public Book findById(@PathVariable Long id) {
-        return bookService.findById(id);
+    public EntityModel<Book> findById(@PathVariable Long id) {
+
+        Book book = bookService.findById(id);
+
+        return EntityModel.of(book,
+                linkTo(methodOn(BookController.class).findById(id)).withSelfRel(),
+                linkTo(methodOn(BookController.class).findAll()).withRel("books"));
+
     }
 
     //Skapar en bok
