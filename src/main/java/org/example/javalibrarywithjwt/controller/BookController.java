@@ -26,22 +26,41 @@ public class BookController {
         this.bookService = bookService;
     }
 
-    //Hämtar alla böcker
+    //Hämtar en specifik bok baserat på id och returnerar HATEOAS-länkar
     @GetMapping("/")
     public CollectionModel<EntityModel<Book>> findAll() {
 
+        //Hämtar alla böcker från databasen via BookService
         var books = bookService.findAll().stream()
+
+                /*
+                Gör varje bok till en EntityModel och lägger till länk som
+                leder till den specifika bokens information
+                 */
                 .map(book -> EntityModel.of(book))
+
+                //Samlar alla böcker med deras länkar i en lista
                 .toList();
 
-        return CollectionModel.of(books);
+                /*
+                Returnerar hela boklistan som en CollectionModel
+                och lägger till en länk tillbaka till boklistan
+                 */
+        return CollectionModel.of(books,
+                linkTo(methodOn(BookController.class).findAll()).withSelfRel());
     }
 
-    //Hämtar en specifik bok baserat på id
+    //Hämtar en specifik bok baserat på id och returnerar HATEOAS-länkar
     @GetMapping("/{id}")
     public EntityModel<Book> findById(@PathVariable Long id) {
 
         Book book = bookService.findById(id);
+
+        /*
+        Returnerar boken tillsammans med två länkar
+        self - länk till den aktuella boken
+        books - länk tillbaka till alla böcker
+         */
 
         return EntityModel.of(book,
                 linkTo(methodOn(BookController.class).findById(id)).withSelfRel(),
