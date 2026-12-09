@@ -32,22 +32,39 @@ public class AuthorController {
         //Hämtar alla författare från databasen
         var authors =  authorService.findAll().stream()
 
+
+                /*
+                Gör varje författare till en EntityModel och lägger till en länk
+                som leder till den specifika författarens information
+                 */
                 .map(author -> EntityModel.of(author,
                         linkTo(methodOn(AuthorController.class)
                                 .findById(author.getId())).withSelfRel()))
+                // Samlar alla författare med deras länkar i en lista
                 .toList();
 
+                /*
+                 Returnerar hela författarlistan som en CollectionModel
+                 och lägger till en länk tillbaka till författarlistan
+                 */
         return CollectionModel.of(authors,
                 linkTo(methodOn(AuthorController.class).findAll()).withSelfRel());
 
 
     }
 
+    // Hämtar en specifik författare baserat på ID och returnerar HATEOAS-länkar
     @GetMapping("/{id}")
     public EntityModel <Author> findById(@PathVariable Long id) {
 
+        // Hämtar författaren med det angivna ID:t från AuthorService
         Author author = authorService.findById(id);
 
+        /*
+         Returnerar författaren tillsammans med två länkar:
+         self - länk till den aktuella författaren
+         authors - länk tillbaka till alla författare
+         */
         return EntityModel.of(author,
                 linkTo(methodOn(AuthorController.class).findById(id)).withSelfRel(),
                 linkTo(methodOn(AuthorController.class).findAll()).withRel("authors"));
