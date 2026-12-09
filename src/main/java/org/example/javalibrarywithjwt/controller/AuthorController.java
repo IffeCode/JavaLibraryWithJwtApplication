@@ -3,11 +3,17 @@ package org.example.javalibrarywithjwt.controller;
 import jakarta.validation.Valid;
 import org.example.javalibrarywithjwt.model.Author;
 import org.example.javalibrarywithjwt.service.AuthorService;
+import org.springframework.hateoas.CollectionModel;
+import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.swing.text.html.parser.Entity;
 import java.util.List;
+
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @RestController
 @RequestMapping("/api/authors")
@@ -19,15 +25,34 @@ public class AuthorController {
         this.authorService = authorService;
     }
 
-    //Listar alla författare
+    //Listar alla författare mew HATEOAS-länkar
     @GetMapping("/")
-    public List<Author> findAll() {
-        return authorService.findAll();
+    public CollectionModel<EntityModel<Author>> findAll() {
+
+        //Hämtar alla författare från databasen
+        var authors =  authorService.findAll().stream()
+
+                .map(author -> EntityModel.of(author,
+                        linkTo(methodOn(AuthorController.class)
+                                .findById(author.getId())).withSelfRel()))
+                .toList();
+
+        return CollectionModel.of(authors,
+                linkTo(methodOn(AuthorController.class).findAll()).withSelfRel());
+
+
     }
 
     @GetMapping("/{id}")
-    public Author findById(@PathVariable Long id) {
-        return authorService.findById(id);
+    public EntityModel <Author> findById(@PathVariable Long id) {
+
+        Author author = authorService.findById(id);
+
+        return EntityModel.of(author,
+                linkTo(methodOn(AuthorController.class).findById(id)).withSelfRel(),
+                linkTo(methodOn(AuthorController.class).findAll()).withRel("authors"));
+
+
     }
 
     /*
