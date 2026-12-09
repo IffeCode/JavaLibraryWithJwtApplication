@@ -16,6 +16,6 @@ public class LoginResponse {
     }
 
     public void setToken(String token) {
-        token = token;
+        this.token = token;
     }
 }
