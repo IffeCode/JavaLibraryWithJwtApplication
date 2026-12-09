@@ -50,4 +50,22 @@ The application demonstrates REST API development, CRUD operations, database man
 
 ## Authentication and Authorization
 
-The API 
+The API uses Spring Security together with OAuth2 Resource Server and JWT to authenticate users and manage their permissions.
+
+When a user logs in successfully, a JWT token is generated containing the username and role. The token is then used to access protected endpoints.
+
+Authenticated requests must include the following HTTP header:
+
+    Authorization: Bearer YOUR_JWT_TOKEN
+
+## User and Roles
+
+The application uses a separate User entity to manage user accounts and login credentials.
+
+Two roles are available:
+
+- USER – can retrieve books and authors, borrow books, and return their own loans.
+- ADMIN – can retrieve, create, update, and delete books.
+
+Newly registered users are automatically assigned the USER role.
+
