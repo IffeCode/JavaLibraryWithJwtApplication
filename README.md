@@ -83,9 +83,9 @@ Example JSON body:
       "password": "SecurePassword123!"
     }
 
-A successful registration returns `201 Created`.
+A successful registration returns 201 Created.
 
-If the username or email address already exists, the API returns `409 Conflict`.
+If the username or email address already exists, the API returns 409 Conflict.
 
 ### User Login
 
@@ -101,3 +101,57 @@ Example JSON body:
     }
 
 Upon successful login, a JWT token is returned and can be used for subsequent requests to protected endpoints.
+
+### Password Management
+
+Passwords are never stored in plain text. They are hashed using BCrypt through Spring Security's PasswordEncoder before being saved in the database.
+
+## API 
+
+### JavaLibraryWithJwt REST API 
+
+The application provides REST endpoints for managing books, authors and loans.
+
+#### Books - "/api/books"
+
+- GET /api/books/ – Retrieve all books.
+- GET /api/books/{id} – Retrieve a specific book.
+- POST /api/books – Create a new book.
+- PUT /api/books/{id} – Update an existing book.
+- DELETE /api/books/{id} – Delete a book.
+
+ADMIN authorization is required to create, update and delete books.
+
+#### Authors – /api/authors
+
+- GET /api/authors/ – Retrieve all authors.
+- GET /api/authors/{id} – Retrieve a specific author.
+- POST /api/authors – Create a new author.
+- PUT /api/authors/{id} – Update an existing author.
+- DELETE /api/authors/{id} – Delete an author.
+
+#### Users – /api/users
+
+- POST /api/users/register – Register a new user.
+- POST /api/users/login – Log in and receive a JWT token.
+
+Registration and login are accessible without a JWT token.
+
+#### Loans – /api/loans
+
+- GET /api/loans/ – Retrieve all loans.
+- GET /api/loans/{id} – Retrieve a specific loan.
+- POST /api/loans/borrow – Borrow a book.
+- POST /api/loans/{id}/return – Return a book.
+
+Loan operations require authentication. When returning a book, the applicaiton verifies that the loan belongs to the autheticated user.
+
+## Swagger UI
+
+Swagger UI is used to explore and test the API's available endpoints.
+
+When the application is running locally, the documentation is available at:
+
+    http://localhost:8081/swagger-ui/index.html
+
+Swagger UI allows API requests to be tested directly in the browser. The Authorize feature can be used to enter a JWT token and test protected endpoints.
