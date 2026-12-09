@@ -4,10 +4,13 @@ import jakarta.validation.Valid;
 import org.example.javalibrarywithjwt.model.Book;
 import org.example.javalibrarywithjwt.repository.BookRepository;
 import org.example.javalibrarywithjwt.service.BookService;
+import org.springframework.hateoas.CollectionModel;
+import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import javax.swing.text.html.parser.Entity;
 import java.util.List;
 
 @RestController
@@ -22,8 +25,13 @@ public class BookController {
 
     //Hämtar alla böcker
     @GetMapping("/")
-    public List<Book> findAll() {
-        return bookService.findAll();
+    public CollectionModel<EntityModel<Book>> findAll() {
+
+        var books = bookService.findAll().stream()
+                .map(book -> EntityModel.of(book))
+                .toList();
+
+        return CollectionModel.of(books);
     }
 
     //Hämtar en specifik bok baserat på id
