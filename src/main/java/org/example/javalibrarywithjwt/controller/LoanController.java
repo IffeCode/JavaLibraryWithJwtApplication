@@ -47,7 +47,8 @@ public class LoanController {
 
         User user = userRepository.findByUsername(jwt.getSubject())
                 .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND, "User not found"));
 
         return loanService.borrowBook(user, borrowRequest);
 
