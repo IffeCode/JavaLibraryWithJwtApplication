@@ -69,3 +69,35 @@ Two roles are available:
 
 Newly registered users are automatically assigned the USER role.
 
+### User Registration
+
+New users can register using the following endpoint:
+
+    POST /api/users/register
+
+Example JSON body:
+
+    {
+      "username": "testuser",
+      "email": "testuser@example.com",
+      "password": "SecurePassword123!"
+    }
+
+A successful registration returns `201 Created`.
+
+If the username or email address already exists, the API returns `409 Conflict`.
+
+### User Login
+
+Users can log in using:
+
+    POST /api/users/login
+
+Example JSON body:
+
+    {
+      "username": "testuser",
+      "password": "SecurePassword123!"
+    }
+
+Upon successful login, a JWT token is returned and can be used for subsequent requests to protected endpoints.
