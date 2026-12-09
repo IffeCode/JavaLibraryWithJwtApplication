@@ -91,6 +91,12 @@ public class SecurityConfig {
                         .requestMatchers("/api/users/register", "/api/users/login")
                         .permitAll()
 
+                        // Tillåter Swagger utan JWT
+                        .requestMatchers(
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
+                        ).permitAll()
 
                         // USER och ADMIN får läsa böcker och författare.
                         // GET används för att hämta information.
