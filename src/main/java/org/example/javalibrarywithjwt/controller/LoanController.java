@@ -48,9 +48,23 @@ public class LoanController {
         User user = userRepository.findByUsername(jwt.getSubject())
                 .orElseThrow(() ->
                         new ResponseStatusException(
-                                HttpStatus.NOT_FOUND, "User not found"));
+                                HttpStatus.NOT_FOUND, "User not found!"));
 
         return loanService.borrowBook(user, borrowRequest);
+
+    }
+
+    @PostMapping("/{id}/return")
+    public Loan returnBook(@PathVariable long id,
+                           @AuthenticationPrincipal Jwt jwt){
+
+        //Hämtar den inloggade användaren via JWT-token
+        User user = userRepository.findByUsername(jwt.getSubject())
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found!"));
+
+        //Skickar lånet och användaren till loanService
+        return loanService.returnBook(id, user);
 
     }
 
